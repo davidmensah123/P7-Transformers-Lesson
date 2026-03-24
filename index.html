@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics: Transformers Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .transformer-coil { transition: all 0.3s ease; }
+        .card { @apply bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow; }
+        .formula-box { @apply bg-slate-900 text-white p-6 rounded-xl font-mono text-center my-4; }
+        input[type="number"], input[type="text"] { @apply bg-slate-50 border border-slate-200 rounded-lg p-2 w-full focus:ring-2 focus:ring-blue-500 outline-none transition-all; }
+        .progress-q { @apply p-6 bg-white border border-slate-100 rounded-xl mb-4 shadow-sm transition-all; }
+        .correct { @apply border-green-500 bg-green-50; }
+        .incorrect { @apply border-red-500 bg-red-50; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center gap-4 mb-6">
+                <span class="bg-blue-500/30 p-3 rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </span>
+                <h1 class="text-4xl md:text-5xl font-bold">Transformers</h1>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 opacity-90">Learning Objectives</h2>
+                    <ul class="space-y-2 list-disc list-inside opacity-80">
+                        <li>To describe how a transformer works</li>
+                        <li>To describe the difference between step-up and step-down transformers</li>
+                        <li>To explain the relationship between the ratio of voltage and number of turns of primary and secondary coils</li>
+                        <li>To understand power input and output relationships</li>
+                    </ul>
+                </div>
+                <div class="bg-white/10 p-4 rounded-xl backdrop-blur-sm">
+                    <h2 class="text-sm uppercase tracking-wider font-bold mb-2 opacity-70">Keywords</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Transformers</span>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Primary Coils</span>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Secondary Coils</span>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Induced Voltage</span>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Induced Current</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-12 space-y-12">
+        
+        <!-- Section 1: Detailed Mechanics -->
+        <section class="card grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <h2 class="text-2xl font-bold mb-4 text-blue-900">How It Works</h2>
+                <div class="space-y-4 text-slate-600 leading-relaxed">
+                    <p>A transformer consists of a <strong>soft iron core</strong> and coils of wire.</p>
+                    <div class="pl-4 border-l-2 border-blue-200 space-y-2 italic">
+                        <p>1. When current flows through the primary coils, a <strong>changing magnetic field</strong> is created in the iron core.</p>
+                        <p>2. This changing magnetic field <strong>induces a voltage</strong> in the secondary coils.</p>
+                    </div>
+                    <p class="text-sm bg-blue-50 p-3 rounded-lg text-blue-800">
+                        <strong>Note:</strong> A soft iron core is used so it can easily be magnetised.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-center bg-slate-50 rounded-2xl p-6">
+                <svg viewBox="0 0 200 160" class="w-full max-w-[250px]">
+                    <rect x="40" y="30" width="120" height="100" fill="none" stroke="#64748b" stroke-width="15" rx="5" />
+                    <path d="M40 50 Q 20 50, 20 55 T 40 60 T 20 70 T 40 80 T 20 90 T 40 100" fill="none" stroke="#b45309" stroke-width="3" />
+                    <text x="5" y="45" font-size="10" font-weight="bold" fill="#1e293b">Primary (Input)</text>
+                    <path d="M160 50 Q 180 50, 180 55 T 160 60 T 180 70 T 160 80 T 180 90 T 160 100" fill="none" stroke="#b45309" stroke-width="3" />
+                    <text x="135" y="45" font-size="10" font-weight="bold" fill="#1e293b">Secondary (Output)</text>
+                    <text x="75" y="145" font-size="10" fill="#64748b">Iron Core</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Section 2: Step-up and Step-down Details -->
+        <section class="space-y-6">
+            <h2 class="text-3xl font-bold text-center text-slate-800">Transformer Types</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card border-t-4 border-green-500 flex flex-col">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold mb-2">Step-up Transformer</h3>
+                        <ul class="text-slate-600 space-y-2 mb-4 list-disc list-inside">
+                            <li><strong>Increases</strong> voltage and <strong>decreases</strong> current.</li>
+                            <li>Higher number of secondary turns than primary turns.</li>
+                            <li><strong>Vs > Vp</strong></li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-center bg-slate-50 p-4 rounded-xl mb-4">
+                        <svg viewBox="0 0 200 120" class="w-full max-w-[180px]">
+                            <rect x="50" y="20" width="100" height="80" fill="none" stroke="#64748b" stroke-width="12" rx="4" />
+                            <!-- Primary: 3 turns -->
+                            <path d="M50 40 C 35 40, 35 45, 50 45 C 35 45, 35 50, 50 50 C 35 50, 35 55, 50 55" fill="none" stroke="#b45309" stroke-width="3" />
+                            <!-- Secondary: 6 turns -->
+                            <path d="M150 35 C 165 35, 165 38, 150 38 C 165 38, 165 41, 150 41 C 165 41, 165 44, 150 44 C 165 44, 165 47, 150 47 C 165 47, 165 50, 150 50 C 165 50, 165 53, 150 53" fill="none" stroke="#b45309" stroke-width="3" />
+                            <text x="45" y="15" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e293b">Np (Low)</text>
+                            <text x="155" y="15" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e293b">Ns (High)</text>
+                        </svg>
+                    </div>
+                    <div class="bg-green-50 p-3 rounded text-xs text-green-800">
+                        Used in the <strong>National Grid</strong> to reduce energy lost due to resistance in overhead cables.
+                    </div>
+                </div>
+                <div class="card border-t-4 border-red-500 flex flex-col">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold mb-2">Step-down Transformer</h3>
+                        <ul class="text-slate-600 space-y-2 mb-4 list-disc list-inside">
+                            <li><strong>Decreases</strong> voltage and <strong>increases</strong> current.</li>
+                            <li>Lower number of secondary turns than primary turns.</li>
+                            <li><strong>Vp > Vs</strong></li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-center bg-slate-50 p-4 rounded-xl mb-4">
+                        <svg viewBox="0 0 200 120" class="w-full max-w-[180px]">
+                            <rect x="50" y="20" width="100" height="80" fill="none" stroke="#64748b" stroke-width="12" rx="4" />
+                            <!-- Primary: 6 turns -->
+                            <path d="M50 35 C 35 35, 35 38, 50 38 C 35 38, 35 41, 50 41 C 35 41, 35 44, 50 44 C 35 44, 35 47, 50 47 C 35 47, 35 50, 50 50 C 35 50, 35 53, 50 53" fill="none" stroke="#b45309" stroke-width="3" />
+                            <!-- Secondary: 3 turns -->
+                            <path d="M150 40 C 165 40, 165 45, 150 45 C 165 45, 165 50, 150 50 C 165 50, 165 55, 150 55" fill="none" stroke="#b45309" stroke-width="3" />
+                            <text x="45" y="15" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e293b">Np (High)</text>
+                            <text x="155" y="15" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e293b">Ns (Low)</text>
+                        </svg>
+                    </div>
+                    <div class="bg-red-50 p-3 rounded text-xs text-red-800">
+                        Used in devices like laptops where input (230V) needs to be lowered for safe use.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Ratio Equations -->
+        <section class="card bg-slate-50 border-blue-200">
+            <h2 class="text-2xl font-bold mb-2">Turns Ratio Calculations</h2>
+            <p class="text-slate-600 mb-6">The voltage is directly proportional to the number of turns.</p>
+            
+            <div class="formula-box text-2xl flex flex-col items-center">
+                <div class="flex items-center gap-4">
+                    <div class="flex flex-col items-center">
+                        <span class="border-b border-white pb-1">Vp</span>
+                        <span class="pt-1">Vs</span>
+                    </div>
+                    <span>=</span>
+                    <div class="flex flex-col items-center">
+                        <span class="border-b border-white pb-1">Np</span>
+                        <span class="pt-1">Ns</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Calculator -->
+            <div class="mt-8">
+                <h3 class="font-bold mb-4 flex items-center gap-2">Interactive Calculator</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500">Vp (Voltage Primary)</label>
+                        <input type="number" id="vp1" placeholder="V" oninput="solveTurns()">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500">Vs (Voltage Secondary)</label>
+                        <input type="number" id="vs1" placeholder="V" oninput="solveTurns()">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500">Np (Turns Primary)</label>
+                        <input type="number" id="np1" placeholder="Turns" oninput="solveTurns()">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500">Ns (Turns Secondary)</label>
+                        <input type="number" id="ns1" placeholder="Turns" oninput="solveTurns()">
+                    </div>
+                </div>
+                <p id="turns-result" class="mt-4 text-blue-700 font-semibold text-center h-6"></p>
+            </div>
+        </section>
+
+        <!-- Section 4: Efficiency Improvement -->
+        <section class="card bg-slate-900 text-white">
+            <h2 class="text-2xl font-bold mb-2">Power and Efficiency</h2>
+            <p class="opacity-70 mb-6">Assuming no energy is lost as heat, the power input equals the power output (100% efficient).</p>
+            
+            <div class="bg-white/10 p-6 rounded-xl font-mono text-center my-4 text-xl">
+                Ip × Vp = Is × Vs
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mt-6">
+                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                    <h3 class="text-blue-400 font-bold mb-2">How to Increase Efficiency</h3>
+                    <ul class="text-sm space-y-2 opacity-80 list-disc list-inside">
+                        <li>Use a <strong>soft iron core</strong> for easy magnetisation.</li>
+                        <li>The iron core should be <strong>laminated</strong> to reduce heat loss.</li>
+                    </ul>
+                </div>
+                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                    <h3 class="font-bold mb-4 text-sm">Efficiency Solver</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="number" id="ip2" placeholder="Ip" class="!bg-slate-800 !text-white !text-sm" oninput="solvePower()">
+                        <input type="number" id="vp2" placeholder="Vp" class="!bg-slate-800 !text-white !text-sm" oninput="solvePower()">
+                        <input type="number" id="is2" placeholder="Is" class="!bg-slate-800 !text-white !text-sm" oninput="solvePower()">
+                        <input type="number" id="vs2" placeholder="Vs" class="!bg-slate-800 !text-white !text-sm" oninput="solvePower()">
+                    </div>
+                    <p id="power-result" class="mt-2 text-blue-400 font-bold text-center text-xs h-4"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Progress Check Questions -->
+        <section class="space-y-6">
+            <div class="flex justify-between items-end">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Progress Check</h2>
+                    <p class="text-slate-500">Complete all tasks and check your answers below.</p>
+                </div>
+                <button onclick="checkProgress()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                    Check Progress Answers
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Theory Questions -->
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div id="pq-1" class="progress-q">
+                        <p class="font-bold text-sm mb-2">1. Structure</p>
+                        <p class="text-xs text-slate-500 mb-2">Describe the structure of a transformer.</p>
+                        <input type="text" data-ans="iron core,coils" placeholder="Your answer...">
+                    </div>
+                    <div id="pq-2" class="progress-q">
+                        <p class="font-bold text-sm mb-2">2. Mechanism</p>
+                        <p class="text-xs text-slate-500 mb-2">Explain how a transformer works.</p>
+                        <input type="text" data-ans="magnetic field,induces" placeholder="Your answer...">
+                    </div>
+                    <div id="pq-3" class="progress-q">
+                        <p class="font-bold text-sm mb-2">3. Comparison</p>
+                        <p class="text-xs text-slate-500 mb-2">Step-up vs Step-down difference.</p>
+                        <input type="text" data-ans="voltage,increases,decreases" placeholder="Your answer...">
+                    </div>
+                </div>
+
+                <!-- Calculation Questions (Ratio) -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div id="pq-4" class="progress-q">
+                        <p class="font-bold text-sm mb-2">4. Ratio Calculation</p>
+                        <p class="text-sm text-slate-600 mb-3">80 primary turns, 320 secondary turns. Primary voltage is 15V. Calculate secondary voltage.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" placeholder="Type (Step-up/down)" data-ans="step-up">
+                            <input type="number" placeholder="Voltage (V)" data-ans="60">
+                        </div>
+                    </div>
+                    <div id="pq-5" class="progress-q">
+                        <p class="font-bold text-sm mb-2">5. Ratio Calculation</p>
+                        <p class="text-sm text-slate-600 mb-3">120 primary turns, 60 secondary turns. Primary voltage is 30V. Calculate secondary voltage.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" placeholder="Type (Step-up/down)" data-ans="step-down">
+                            <input type="number" placeholder="Voltage (V)" data-ans="15">
+                        </div>
+                    </div>
+                    <div id="pq-6" class="progress-q">
+                        <p class="font-bold text-sm mb-2">6. Turns Calculation</p>
+                        <p class="text-sm text-slate-600 mb-3">Primary 14V, Secondary 42V. Primary turns = 11. Calculate secondary turns.</p>
+                        <input type="number" placeholder="Turns" data-ans="33">
+                    </div>
+                    <div id="pq-7" class="progress-q">
+                        <p class="font-bold text-sm mb-2">7. Turns Calculation</p>
+                        <p class="text-sm text-slate-600 mb-3">Primary 65V, Secondary 13V. Primary turns = 20. Calculate secondary turns.</p>
+                        <input type="number" placeholder="Turns" data-ans="4">
+                    </div>
+                </div>
+
+                <!-- Calculation Questions (Power) -->
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div id="pq-8" class="progress-q">
+                        <p class="font-bold text-sm mb-2">8. Power/Current</p>
+                        <p class="text-xs text-slate-600 mb-3">Step-up: 40V Primary, 240V Secondary. Current needed for 120W output?</p>
+                        <input type="number" placeholder="Ip (A)" data-ans="3">
+                    </div>
+                    <div id="pq-9" class="progress-q">
+                        <p class="font-bold text-sm mb-2">9. Power/Current</p>
+                        <p class="text-xs text-slate-600 mb-3">Step-down: 200V Input, 50V Output. Output current 8A. Input current?</p>
+                        <input type="number" placeholder="Ip (A)" data-ans="2">
+                    </div>
+                    <div id="pq-10" class="progress-q">
+                        <p class="font-bold text-sm mb-2">10. Power/Voltage</p>
+                        <p class="text-xs text-slate-600 mb-3">Primary 500V, 2A. Secondary current 30mA. Calculate output pd.</p>
+                        <input type="number" placeholder="Vs (V)" data-ans="33333">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div id="pq-11" class="progress-q">
+                        <p class="font-bold text-sm mb-2">11. Fuse Choice</p>
+                        <p class="text-xs text-slate-600 mb-3">Mains (230V), Output 360V at 4A. Which fuse (2A, 5A, 7A, 10A)?</p>
+                        <input type="number" placeholder="Fuse (A)" data-ans="7">
+                    </div>
+                    <div id="pq-12" class="progress-q">
+                        <p class="font-bold text-sm mb-2">12. Turns/Current</p>
+                        <p class="text-xs text-slate-600 mb-3">2000 Primary turns, 400 Secondary turns. Input current 5A. Output current?</p>
+                        <input type="number" placeholder="Is (A)" data-ans="25">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 py-12 px-4 border-t border-slate-200 mt-20">
+        <div class="max-w-4xl mx-auto text-center text-slate-500">
+            <p>© 2024 Stematrix.co.uk - Physics Learning Module</p>
+        </div>
+    </footer>
+
+    <script>
+        function solveTurns() {
+            const vp = parseFloat(document.getElementById('vp1').value);
+            const vs = parseFloat(document.getElementById('vs1').value);
+            const np = parseFloat(document.getElementById('np1').value);
+            const ns = parseFloat(document.getElementById('ns1').value);
+            const res = document.getElementById('turns-result');
+            let values = [vp, vs, np, ns];
+            let filled = values.filter(v => !isNaN(v)).length;
+            if (filled === 3) {
+                if (isNaN(vp)) res.innerText = `Vp = ${((np * vs) / ns).toFixed(2)} V`;
+                else if (isNaN(vs)) res.innerText = `Vs = ${((ns * vp) / np).toFixed(2)} V`;
+                else if (isNaN(np)) res.innerText = `Np = ${Math.round((vp * ns) / vs)}`;
+                else if (isNaN(ns)) res.innerText = `Ns = ${Math.round((vs * np) / vp)}`;
+            } else { res.innerText = ""; }
+        }
+
+        function solvePower() {
+            const ip = parseFloat(document.getElementById('ip2').value);
+            const vp = parseFloat(document.getElementById('vp2').value);
+            const is = parseFloat(document.getElementById('is2').value);
+            const vs = parseFloat(document.getElementById('vs2').value);
+            const res = document.getElementById('power-result');
+            let filled = [ip, vp, is, vs].filter(v => !isNaN(v)).length;
+            if (filled === 3) {
+                if (isNaN(ip)) res.innerText = `Ip = ${(is * vs / vp).toFixed(3)} A`;
+                else if (isNaN(vp)) res.innerText = `Vp = ${(is * vs / ip).toFixed(2)} V`;
+                else if (isNaN(is)) res.innerText = `Is = ${(ip * vp / vs).toFixed(3)} A`;
+                else if (isNaN(vs)) res.innerText = `Vs = ${(ip * vp / is).toFixed(2)} V`;
+            } else { res.innerText = ""; }
+        }
+
+        function checkProgress() {
+            const containers = document.querySelectorAll('.progress-q');
+            containers.forEach(container => {
+                const inputs = container.querySelectorAll('input');
+                let allCorrect = true;
+                
+                inputs.forEach(input => {
+                    const userVal = input.value.trim().toLowerCase();
+                    const target = input.getAttribute('data-ans');
+                    
+                    if (input.type === "number") {
+                        const numUser = parseFloat(userVal);
+                        const numTarget = parseFloat(target);
+                        if (isNaN(numUser) || Math.abs(numUser - numTarget) > 1) allCorrect = false;
+                    } else {
+                        const keywords = target.split(',');
+                        const matches = keywords.some(k => userVal.includes(k.trim().toLowerCase()));
+                        if (!matches) allCorrect = false;
+                    }
+                });
+
+                if (allCorrect) {
+                    container.classList.add('correct');
+                    container.classList.remove('incorrect');
+                } else {
+                    container.classList.add('incorrect');
+                    container.classList.remove('correct');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
